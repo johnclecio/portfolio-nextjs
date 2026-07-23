@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import styles from './header.module.css';
+import shared from '@/src/app/styles/shared.module.css';
 
 const Header = () => {
   const [menuAberto, setMenuAberto] = useState(false);
@@ -19,14 +20,14 @@ const Header = () => {
 
   return (
     <header className={styles.header}>
-      <div className="logo">
+      <div className={styles.logo}>
         <span>&lt;/&gt;</span> John Lima
       </div>
 
       <nav className={`${styles.navbar} ${menuAberto ? styles.open : ''}`} id="navbar">
         <ul>
           <li>
-            <a href="#inicio" className="nav-link active" onClick={fecharMenu}>
+            <a href="#inicio"  onClick={fecharMenu}>
               Inicio
             </a>
           </li>
@@ -48,15 +49,15 @@ const Header = () => {
         </ul>
       </nav>
 
-      <div className={styles['header-actions']}>
+      <div className={styles.headerActions}>
         <button
-          className={styles['theme-toggle']}
+          className={styles.themeToggle}
           aria-label="alternar tema"
           onClick={toggleTema}
         >
           {tema === 'dark' ? (
             <svg
-              className={styles['icon-moon']}
+              className={styles.iconMoon}
               width="18"
               height="18"
               viewBox="0 0 24 24"
@@ -70,7 +71,7 @@ const Header = () => {
             </svg>
           ) : (
             <svg
-              className={styles['icon-sun']}
+              className={styles.iconSun}
               width="18"
               height="18"
               viewBox="0 0 24 24"
@@ -87,7 +88,7 @@ const Header = () => {
         </button>
 
         <button
-          className={`${styles['menu-toggle']} ${menuAberto ? styles.active : ''}`}
+          className={`${styles.menuToggle} ${menuAberto ? styles.active : ''}`}
           aria-label="menu"
           aria-expanded={menuAberto}
           aria-controls="navbar"

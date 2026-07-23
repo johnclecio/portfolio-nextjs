@@ -1,6 +1,7 @@
 'use client';
 
-import styles from './footer.module.css';
+
+import shared from '@/src/app/styles/shared.module.css';
 
 const Footer = () => {
   const voltarAoTopo = () => {
@@ -8,14 +9,18 @@ const Footer = () => {
   };
 
   return (
-    <footer className={styles.footer}>
-      <div className="logo">
+    <footer className={shared.footer}>
+      <div className={shared.logo}>
         <span>&lt;/&gt;</span> John Lima
       </div>
-      <p className={styles['text-footer']}>© 2026 Todos os direitos reservados.</p>
+
+      <p className={shared.textFooter}>
+        © 2026 Todos os direitos reservados.
+      </p>
+
       <button
-        className={styles['to-top']}
-        aria-label="voltar ao topo"
+        className={shared.toTop}
+        aria-label="Voltar ao topo"
         onClick={voltarAoTopo}
       >
         <svg

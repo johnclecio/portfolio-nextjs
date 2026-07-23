@@ -1,38 +1,37 @@
-
 import type { Metadata } from "next";
 import "./globals.css";
-import Header from "./components/Header";
-import Footer from "./components/Footer";
-import Page from "./components/Page";
 
+import Header from "./components/Header/header";
+import Footer from "./components/Footer/footer";
 
 
 export const metadata: Metadata = {
   title: "Portfolio John Lima!",
-  description: "projetos, estudos e vida",
+  description: "Projetos, estudos e vida",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode;
-}>) {
+}) {
   return (
-    <html lang="pt-br">
+    <html lang="pt-BR">
       <body>
         <div className="floor-wrap" aria-hidden="true">
-        <div className="floor"></div>
+          <div className="floor"></div>
         </div>
-        <div className="scanline" aria-hidden="true"></div>
-        <div className="layout">
-        <Header/>
-        {children}
-        <Page/> 
-        <Footer/>
 
+        <div className="scanline" aria-hidden="true"></div>
+
+        <div className="layout">
+          <Header />
+
+          {children}
+            
+          <Footer/>
         </div>
-       
-        </body>
+      </body>
     </html>
   );
 }

@@ -1,0 +1,340 @@
+.hero{
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 32px;
+    min-height: calc(100vh - 96px);
+
+    padding: 20px clamp(20px, 6vw, 60px) 60px;
+    padding-left: clamp(56px, 8vw, 90px);
+}
+
+.heroStack{
+    color: var(--muted);
+    font-size: .95rem;
+    margin-top: 4px;
+}
+
+.heroCta{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.btn{
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 11px 20px;
+    border-radius: 10px;
+    font-size: .9rem;
+    text-decoration: none;
+    border: 1px solid transparent;
+    transition: transform .2s ease, background .2s ease;
+}
+
+.btn:hover{
+    transform: translateY(-2px);
+}
+
+.btnPrimary{
+    background: var(--blue);
+    color: #fff;
+    box-shadow: 0 0 22px var(--blue-glow);
+}
+
+.btnGhost{
+    background: var(--panel);
+    border-color: var(--panel-border);
+    color: var(--paper);
+}
+
+.scrollCue{
+    position: absolute;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+
+    width: 26px;
+    height: 42px;
+    border: 2px solid var(--panel-border);
+    border-radius: 20px;
+
+    display: flex;
+    justify-content: center;
+    padding-top: 6px;
+}
+
+.scrollDot{
+    width: 4px;
+    height: 8px;
+    border-radius: 2px;
+    background: var(--cyan);
+    box-shadow: 0 0 8px var(--blue-glow);
+    animation: scrollDot 1.6s ease infinite;
+}
+
+@keyframes scrollDot{
+    0%{ transform: translateY(0); opacity: 1; }
+    70%{ transform: translateY(10px); opacity: 0; }
+    100%{ transform: translateY(0); opacity: 0; }
+}
+.mainContent{
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+    align-items: center;
+    gap: clamp(16px, 3vw, 40px);
+    width: 100%;
+    max-width: 100%;
+}
+
+.heroLeft{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.heroLeft > h1{
+    font-size: clamp(2.2rem, 5.5vw, 5rem);
+    line-height: 1.05;
+    color: var(--paper);
+    text-shadow: 0 0 24px rgba(56, 182, 255, .2);
+    overflow-wrap: break-word;
+}
+
+.heroLeft span{
+    color: var(--blue);
+    font-weight: bold;
+    font-size: clamp(1.1rem, 2.4vw, 2rem);
+}
+
+/* ---------- earth / orbits ---------- */
+.heroCenter{
+    position: relative;
+
+    width: min(650px, 80vw);
+    aspect-ratio: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin: auto;
+}
+
+.earth{
+    position: relative;
+    z-index: 2;
+
+    width: 100%;
+    aspect-ratio: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    animation: floatEarth 6s ease-in-out infinite;
+}
+
+@keyframes floatEarth{
+    0%, 100%{ transform: translateY(0); }
+    50%{ transform: translateY(-14px); }
+}
+
+.earth img{
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+
+    filter: drop-shadow(0 0 30px rgba(57, 195, 241, .35));
+}
+
+.orbit{
+    position: absolute;
+
+    width: 150%;
+    height: 150%;
+
+    border: 1px dashed rgba(177, 200, 220, .35);
+    border-radius: 50%;
+}
+
+.orbit1{
+    transform: rotate(18deg) scaleY(.32);
+    animation: spin 20s linear infinite;
+}
+
+.orbit2{
+    transform: rotate(-35deg) scaleY(.48);
+    animation: spin 28s linear infinite reverse;
+}
+
+@keyframes spin{
+    from{ box-shadow: 0 0 0 rgba(56, 182, 255, 0); }
+    to{ box-shadow: 0 0 0 rgba(56, 182, 255, 0); }
+}
+
+/* ---------- right label ---------- */
+.heroRight{
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    align-items: flex-start;
+
+    margin-left: clamp(12px, 3vw, 100px);
+    padding-left: 20px;
+    width: max-content;
+    max-width: 100%;
+    min-width: 0;
+}
+
+.heroRight::before{
+    content: "";
+    position: absolute;
+
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    width: 2px;
+    height: 90px;
+
+    background: linear-gradient(
+        to bottom,
+        transparent,
+        var(--cyan),
+        #ffffff,
+        var(--cyan),
+        transparent
+    );
+
+    border-radius: 2px;
+
+    box-shadow:
+        0 0 8px rgba(56, 182, 255, .8),
+        0 0 20px rgba(56, 182, 255, .4);
+}
+
+.heroRight span{
+    color: #d7e7ff;
+    font-size: clamp(.85rem, 1.4vw, .95rem);
+    letter-spacing: 1px;
+    line-height: 1.5;
+    white-space: nowrap;
+}
+
+@media (max-width: 1100px){
+    .heroRight span{
+        white-space: normal;
+    }
+}
+
+
+
+
+.statusBadge{
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+
+    border: 1px solid rgba(56, 182, 255, .35);
+    border-radius: 999px;
+    padding: 8px 16px;
+    width: fit-content;
+
+    background: rgba(15, 112, 239, .08);
+    backdrop-filter: blur(6px);
+    box-shadow: 0 0 18px rgba(15, 112, 239, .12) inset;
+}
+
+.statusBadge > span:nth-child(2){
+    color: var(--paper);
+    font-size: .85rem;
+    letter-spacing: .3px;
+}
+
+.dot{
+    width: 9px;
+    height: 9px;
+
+    background: #00ff66;
+    border-radius: 50%;
+    display: inline-block;
+
+    box-shadow: 0 0 10px #00ff66;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+    0%{ box-shadow: 0 0 5px #00ff66; }
+    50%{ box-shadow: 0 0 18px #00ff66; }
+    100%{ box-shadow: 0 0 5px #00ff66; }
+}
+
+
+
+
+/* iPad landscape mais estreito / laptops pequenos (1024px exato) */
+@media (max-width: 1553px){
+   .mainContent{
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+    }
+
+    .heroLeft,
+    .heroRight{
+        align-items: center;
+        text-align: center;
+        margin: 0;
+        padding: 0;
+        width: 100%;
+    }
+
+    .heroCenter{
+        width: min(500px, 55vw);
+        margin: 0 auto;
+    }
+
+    .heroLeft > h1{
+        font-size: clamp(2.6rem, 6vw, 4.2rem);
+        text-align: center;
+    }
+
+    .heroLeft span{
+        text-align: center;
+        white-space: normal;
+        font-size: clamp(1.3rem, 2.6vw, 2rem);
+    }
+
+    .heroStack{
+        text-align: center;
+        white-space: normal;
+        font-size: 1.05rem;
+    }
+
+    .heroCta{
+        justify-content: center;
+    }
+
+    .heroRight{
+        align-items: center;
+        text-align: center;
+    }
+
+    .heroRight span{
+        text-align: center;
+        white-space: normal;
+        font-size: 1rem;
+    }
+}
+
+
