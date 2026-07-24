@@ -12,20 +12,7 @@
     padding: 24px clamp(20px, 5vw, 60px);
 }
 
-.logo{
-    color: var(--paper);
-    font-size: 1.4rem;
-    letter-spacing: .5px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
 
-.logo span{
-    font-weight: bold;
-    color: var(--blue);
-    text-shadow: 0 0 12px var(--blue-glow);
-}
 
 .navbar ul{
     display: flex;

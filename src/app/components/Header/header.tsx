@@ -20,14 +20,14 @@ const Header = () => {
 
   return (
     <header className={styles.header}>
-      <div className={styles.logo}>
+      <div className={shared.logo}>
         <span>&lt;/&gt;</span> John Lima
       </div>
 
       <nav className={`${styles.navbar} ${menuAberto ? styles.open : ''}`} id="navbar">
         <ul>
           <li>
-            <a href="#inicio"  onClick={fecharMenu}>
+            <a href="#inicio"  onClick={fecharMenu} className={styles.active}>
               Inicio
             </a>
           </li>

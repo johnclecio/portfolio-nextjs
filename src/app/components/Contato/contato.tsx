@@ -14,8 +14,8 @@ const Contato = () => {
           <i className={shared.tick}></i>
         </div>
 
-        <div className={shared.sectionBody}>
-          <h2>
+        <div className={shared['sectionBody']}>
+          <h2 className={styles.textSub}>
             Contato <span className={shared.dotAccent}></span>
           </h2>
           <p className={styles.contactIntro}>

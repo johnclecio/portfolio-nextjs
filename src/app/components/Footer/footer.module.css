@@ -1,0 +1,52 @@
+
+/* ---------- footer ---------- */
+.footer{
+    grid-area: footer;
+    position: relative;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    padding: 20px clamp(20px, 5vw, 60px) 28px;
+
+    border-top: 1px solid rgba(56, 182, 255, .15);
+}
+
+.footer .textFooter{
+    color: var(--muted);
+    font-size: .8rem;
+    letter-spacing: .3px;
+}
+
+.toTop{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    color: var(--paper);
+    cursor: pointer;
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.toTop:hover{
+    transform: translateY(-3px);
+    border-color: var(--cyan2);
+}
+
+/* ---------- responsivo ---------- */
+@media (max-width: 768px){
+    .footer{
+        justify-content: center;
+        text-align: center;
+        flex-direction: column;
+    }
+}

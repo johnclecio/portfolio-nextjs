@@ -2,6 +2,7 @@
 
 
 import shared from '@/src/app/styles/shared.module.css';
+import styles from './footer.module.css';
 
 const Footer = () => {
   const voltarAoTopo = () => {
@@ -9,17 +10,18 @@ const Footer = () => {
   };
 
   return (
-    <footer className={shared.footer}>
+    <footer className={styles.footer}>
       <div className={shared.logo}>
         <span>&lt;/&gt;</span> John Lima
       </div>
 
-      <p className={shared.textFooter}>
+      <p className={styles.textFooter}>
         © 2026 Todos os direitos reservados.
       </p>
 
       <button
-        className={shared.toTop}
+        className={styles.toTop}
+        id="toTop"
         aria-label="Voltar ao topo"
         onClick={voltarAoTopo}
       >

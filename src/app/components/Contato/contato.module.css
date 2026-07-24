@@ -1,0 +1,80 @@
+/* ---------- contato ---------- */
+.contactIntro{
+    color: var(--muted);
+    margin-bottom: 26px;
+    max-width: 500px;
+}
+
+.contactGrid{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.contactCard{
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 18px;
+    border-radius: 14px;
+
+    background: var(--panel);
+    border: 1px solid var(--panel-border);
+    color: var(--paper);
+    text-decoration: none;
+
+    transition: transform .2s ease, border-color .2s ease;
+}
+
+.contactCard:hover{
+    transform: translateY(-3px);
+    border-color: var(--cyan2);
+}
+
+.contactCard strong{
+    display: block;
+    font-size: .92rem;
+}
+
+.contactCard span{
+    display: block;
+    color: var(--muted);
+    font-size: .78rem;
+}
+
+/* ---------- responsive ---------- */
+/* ==========================
+   RESPONSIVO
+========================== */
+
+/* Tablet e celular */
+@media (max-width: 1024px) {
+  .textSub {
+    width: 100%;
+    text-align: center;
+    justify-content: center; /* caso o h2 seja flex */
+    align-items: center;
+  }
+}
+
+@media (max-width: 980px) {
+  .projectGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .contactTitle {
+  text-align: left;
+  width: 100%;
+  margin-bottom: 16px;
+}
+
+  
+}
+
+@media (max-width: 768px){
+
+     .contactGrid{
+        grid-template-columns: 1fr;
+    }
+   
+}

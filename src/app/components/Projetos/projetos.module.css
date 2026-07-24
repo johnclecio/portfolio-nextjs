@@ -93,6 +93,28 @@
 .projectLink:hover {
   text-decoration: underline;
 }
+ 
+ .sectionHead{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 22px;
+}
+
+.sectionHead h2{
+    margin-bottom: 0;
+}   
+.linkArrow{
+    color: var(--cyan2);
+    text-decoration: none;
+    font-size: .9rem;
+}
+
+.linkArrow:hover{
+    text-decoration: underline;
+}
 
 /* ==========================
    RESPONSIVO

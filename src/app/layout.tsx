@@ -6,7 +6,7 @@ import Footer from "./components/Footer/footer";
 
 
 export const metadata: Metadata = {
-  title: "Portfolio John Lima!",
+  title: "I'M John Lima!",
   description: "Projetos, estudos e vida",
 };
 

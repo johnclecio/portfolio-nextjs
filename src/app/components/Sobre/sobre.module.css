@@ -105,9 +105,28 @@
    mantendo o grid em 2 colunas mas com respiro proporcional */
 @media (max-width: 1553px){
    
-   .aboutList > * {
-    text-align: justify;
+.aboutList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+
+  list-style: none;
+  padding: 0;
+  margin: 20px 0 0;
+
 }
+.aboutList li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-size: 1rem;
+  line-height: 1.5;
+  text-align: left;
+}
+ .aboutProgress{
+    margin-top: 20px;
+ }
 }
 
 /* Transição pra empilhado: cobre iPad em retrato (768-980px) */
@@ -141,13 +160,14 @@
         max-width: 500px;
         margin: 0 auto;
     }
-
+     .aboutList li{
+        font-size: 1rem;
+    } 
     .aboutList{
-        align-items: center;
-        text-align: left; /* mantém a bolinha alinhada com o texto */
-        width: fit-content;
-        margin: 0 auto 22px;
+        margin: 2px;
     }
+
+    
 }
 
 /* iPad Mini/Air retrato específico (768-834px) */
@@ -159,6 +179,7 @@
     .aboutCard{
         padding: 22px;
     }
+   
 }
 
 @media (max-width: 768px){
@@ -175,6 +196,7 @@
         flex-direction: column;
         align-items: center;
     }
+      
 }
 
 @media (max-width: 480px){
@@ -191,7 +213,5 @@
         padding: 18px;
     }
 
-    .aboutList{
-        font-size: .85rem;
-    }
+    
 }

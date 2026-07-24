@@ -1,4 +1,17 @@
+.logo{
+    color: var(--paper);
+    font-size: 1.4rem;
+    letter-spacing: .5px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
 
+.logo span{
+    font-weight: bold;
+    color: var(--blue);
+    text-shadow: 0 0 12px var(--blue-glow);
+}
 
 /* ---------- generic content sections (02-05) ---------- */
 .section{
@@ -69,10 +82,16 @@
 /* Faixa intermediária ampla (até 1553px): mesma regra do hero,
    mantendo o grid em 2 colunas mas com respiro proporcional */
 @media (max-width: 1553px){
-    .sectionBody{
+   
+    .sectionBody {
         max-width: 1000px;
         margin: 0 auto;
-    }
+        
+    
+  }
+
+  
+ 
     .pText{ 
         text-align: justify;
     }
