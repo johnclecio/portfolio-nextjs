@@ -1,5 +1,5 @@
 
-name: Pipeline CI
+name: Pipeline CI/CD
 
 on:
   push:
@@ -34,7 +34,7 @@ jobs:
         run: npm run lint
 
       - name: Executar testes
-        run: npm test
+        run: npm run test
 
       - name: Executar build
         run: npm run build
