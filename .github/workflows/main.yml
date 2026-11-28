@@ -36,7 +36,7 @@ jobs:
 
       # Instala as dependências
       - name: Instalação das dependências
-        working-directory: cinelista
+        working-directory: portfolio-nextjs
         run: npm ci
 
       # Executa o build do Next.js
