@@ -1,47 +1,35 @@
-# Nome do workflow exibido no GitHub Actions
+
 name: Pipeline CI/CD
 
-# Eventos que disparam o workflow
 on:
   push:
     branches:
       - main
     paths:
-      - "portfolio-nextjs/src/**"
-      - "portfolio-nextjs/package.json"
-      - "portfolio-nextjs/package-lock.json"
+      - "src/**"
+      - "package.json"
+      - "package-lock.json"
       - ".github/workflows/**"
 
-  # Permite execução manual pelo GitHub Actions
   workflow_dispatch:
 
-
 jobs:
-  # Primeiro job: build
   build:
     runs-on: ubuntu-latest
 
     steps:
-      # Baixa o código do repositório
       - name: Checkout do código
         uses: actions/checkout@v6
 
-      # Instala o Node.js
       - name: Instalação do Node
         uses: actions/setup-node@v7
         with:
           node-version: "20"
           cache: npm
-          cache-dependency-path: portfolio-nextjs/package-lock.json
+          cache-dependency-path: package-lock.json
 
-      # Instala as dependências
       - name: Instalação das dependências
-        working-directory: portfolio-nextjs
         run: npm ci
 
-      # Executa o build do Next.js
       - name: Rodar o build
-        working-directory: portfolio-nextjs
         run: npm run build
-
-  
