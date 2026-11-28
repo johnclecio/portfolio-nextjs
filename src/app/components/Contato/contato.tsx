@@ -4,7 +4,7 @@ import styles from './contato.module.css';
 import shared from '@/src/app/styles/shared.module.css';
 
 
-const Contato  () => {
+const Contato = () => {
 
     return (
         <section className={shared.section} id="contato">
