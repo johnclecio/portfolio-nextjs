@@ -1,35 +1,40 @@
 
-name: Pipeline CI/CD
+name: Pipeline CI
 
 on:
   push:
     branches:
       - main
-    paths:
-      - "src/**"
-      - "package.json"
-      - "package-lock.json"
-      - ".github/workflows/**"
+
+  pull_request:
+    branches:
+      - main
 
   workflow_dispatch:
 
 jobs:
-  build:
+  quality:
+    name: Qualidade e testes
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout do código
         uses: actions/checkout@v6
 
-      - name: Instalação do Node
+      - name: Configurar Node.js
         uses: actions/setup-node@v7
         with:
-          node-version: "20"
+          node-version: 20
           cache: npm
-          cache-dependency-path: package-lock.json
 
-      - name: Instalação das dependências
+      - name: Instalar dependências
         run: npm ci
 
-      - name: Rodar o build
+      - name: Executar ESLint
+        run: npm run lint
+
+      - name: Executar testes
+        run: npm test
+
+      - name: Executar build
         run: npm run build
