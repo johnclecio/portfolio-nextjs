@@ -4,7 +4,7 @@ https://portfolio-nextjs-seven-inky.vercel.app/
 
 
 
-Site pessoal/portfólio desenvolvido com Next.js 15 (App Router) e TypeScript, com identidade visual futurista, piso holográfico em 3D, tema claro/escuro e arquitetura de CSS organizada em CSS Modules.
+
 
 Site pessoal/portfólio construído com **Next.js 15 (App Router)** e **TypeScript**, com uma identidade visual futurista (piso holográfico em 3D, tema claro/escuro, animações sutis) e arquitetura de CSS organizada em **CSS Modules** compartilhados entre seções.
 
